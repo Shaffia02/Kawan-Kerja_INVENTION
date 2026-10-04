@@ -8,7 +8,7 @@ const resultBox = document.querySelector(".fairpay-result");
 const cta = document.querySelector("#btn");
 const explore = document.querySelector("#explore");
 
-const navbarNav = document.querySelector('.navbar-nav')
+const navbarNav = document.querySelector('.navbar-nav');
 
 document.querySelector('#hamburger-menu').onclick = () => {
     navbarNav.classList.toggle('active');
@@ -94,7 +94,6 @@ fairpayButton.addEventListener("click", function () {
 
     resultBox.innerHTML = `
         <h3>Kisaran Upah yang Sesuai</h3>
-        <img src="/assets/fairpay.png" alt="Fair Pay">
         <div class="salary-result">
             <span>Perkiraan kisaran upah</span>
             <strong>

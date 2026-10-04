@@ -45,6 +45,7 @@
 body {
     width: 100vw;
     font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
 }
 
 p {
@@ -106,7 +107,7 @@ h2 {
 #hero {
     height: 1024px;
     background-image: url('./assets/hero-bg.png');
-    background-size: contain;
+    background-size: cover;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -239,11 +240,14 @@ h2 {
 /* kelebihan */
 .advantage {
     height: 889px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
 }
 
 .adv-title {
     position: relative;
-    top: 79px;
     text-align: center;
     width: 959px;
     height: 116px;
@@ -267,8 +271,20 @@ h2 {
     align-items: center;
 }
 .content-img {
-    width: 602px;
-    height: 753.55px;
+    width: 547px;
+    height: 532px;
+}
+
+.vector3 {
+    position: absolute;
+    top: 1965px;
+    left: 0;
+}
+.vector4 {
+    position: absolute;
+    top: 2530px;
+    left: 280px;
+    z-index: -1;
 }
 
 .adv-list {
@@ -466,9 +482,12 @@ h2 {
 
 /* fairpay start */
 .fairpay {
-    width: 1392px;
+    width: 100vw;
     height: 894px;
-    padding: 48px 24px 118px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    padding: 48px 0 118px;
     background-color: var(--biru);
 }
 
@@ -489,7 +508,8 @@ h2 {
 .fairpay-row {
     margin-top: 84px;
     display: flex;
-    justify-content: space-between;
+    flex-direction: row;
+    justify-content: space-around;
 }
 
 .fairpay-index {
@@ -555,7 +575,7 @@ select {
     height: 680px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: space-evenly;
     align-items: center;
     background-color:white;
     border-radius: 20px;
@@ -583,7 +603,6 @@ select {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
     margin-bottom: 20px;
 }
 
@@ -625,8 +644,10 @@ select {
 }
 
 .review-contents {
+    width: 100vw;
     display: flex;
-    gap: 30px;
+    justify-content: space-around;
+    align-items: center;
 }
 .review-content {
     width: 450px;
@@ -681,8 +702,8 @@ select {
 
 /* faq start */
 .faq {
-    width: 1280px;
-    margin: 65px 80px 145px;
+    width: 100vw;
+    margin: 65px 0 145px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -696,7 +717,13 @@ select {
     color: var(--hijau);
 }
 
+.faq-boxes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 .faq-box {
+    width: 80%;
     padding: 50px;
     background-color: rgba(200, 241, 49, 0.5);
     border: 1px solid var(--hijau);
@@ -767,9 +794,13 @@ footer .info {
 @media (max-width: 768px) {
 
     body {
-        width: 100%;
+        /* width: 100%; */
         overflow-x: hidden;
         font-size: 55%;
+    }
+
+    .vector1 , .vector2 , .vector3 , .vector4 {
+        z-index: -1;
     }
 
     /* navbar */
@@ -784,21 +815,24 @@ footer .info {
     }
     .navbar-nav {
         position: absolute;
-        top: 100%;
+        top: 0;
+        z-index: -1;
         right: -100%;
         background-color: var(--putih);
         width: 30rem;
         height: 100vh;
         transition: 0.3s;
         flex-direction: column;
+        justify-content: start;
+        margin-top: 4rem;
     }
     .navbar-nav.active {
         right: 0%;
     }
-    .navbar-nav.active a {
+    .navbar-nav a {
         display: block;
-        margin: 1.5rem;
-        padding: 0.5rem;
+        margin: 2rem;
+        /* padding: 0.5rem; */
     }
     .navbar-nav a::after {
         transform-origin: 0 0;
@@ -1043,9 +1077,6 @@ footer .info {
         line-height: 1.6;
     }
 
-    .vector1 {
-       z-index: -1; 
-    }
     /* review */
     .review {
         height: auto;
@@ -1068,9 +1099,9 @@ footer .info {
     }
 
     .review-content {
-        width: 100%;
-        height: 400px;
+        height: 430px;
     }
+
 
     /* faq */
     .faq {
